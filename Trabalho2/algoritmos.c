@@ -22,6 +22,8 @@ int juizdasLetras(char l1, char l2){
     }else{
         return -1;
     }
+
+    //Aqui é para quando for colocar a diagonal, é necessario verificar se bate o A com T ou o C com G e se nao bater, decrmenta 1 da pontuacao 
 }
 
 int escolherMaior(int a, int b, int c){ //Essa função serve para comparar os 3 possiveis caminhos que o algoritmo vai fazer 
@@ -63,19 +65,19 @@ long int programacao_dinamica(char *s1, char *s2) {
             char letraAtual1 = s1[i - 1];
             char letraAtual2 = s2[j - 1];
 
-        int valor_diagonal   =  matriz[i - 1][j - 1] + juizdasLetras(letraAtual1, letraAtual2);
-        int valor_cima = matriz[i - 1][j] - 2;
-        int valor_esquerda = matriz[i][j - 1] - 2;
+        int valor_diagonal   =  matriz[i - 1][j - 1] + juizdasLetras(letraAtual1, letraAtual2); //calcula caso a melhor escolha seja pela diagonal
+        int valor_cima = matriz[i - 1][j] - 2; //calcula caso a melhor condição (para ficar com a maior pontuacao) seja o valor a cima
+        int valor_esquerda = matriz[i][j - 1] - 2; //calcula caso a melhor condição (para ficar com a maior pontuacao) seja o valor a esquerda
         matriz[i][j] = escolherMaior(valor_diagonal, valor_cima, valor_esquerda);
         }
     }
 
-    long int resposta_final = matriz[tamanho1][tamanho2];
+    long int resposta_final = matriz[tamanho1][tamanho2]; //o ultimo espaço da matriz sera a resposta final
 
     for(int i = 0; i <= tamanho1; i++){
         free(matriz[i]);
     }
-    free(matriz); 
+    free(matriz); //libera memória
 
     return resposta_final;
     //return pontuacao;
