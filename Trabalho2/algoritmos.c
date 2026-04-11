@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include <stdbool.h>
 
 /* Preencher os campos abaixo
 Participantes do grupo
@@ -83,14 +84,44 @@ long int programacao_dinamica(char *s1, char *s2) {
     //return pontuacao;
 }
 
-long int guloso(char *s1, char *s2) {
-    long int pontuacao = 0;
+bool compara(char *p1, char *p2){ // compara os dois char para achar um par
+    if((*p1 == 'A' && *p2 == 'T') || (*p1 == 'T' && *p2 == 'A') || (*p1 == 'C' && *p2 == 'G') || (*p1 == 'G' && *p2 == 'C')){
+        return true;
+    }else return false;
+}
 
-    /***********************
-    ***********************
-     Implementar código aqui
-    ************************
-    ***********************/
+long int guloso(char *s1, char *s2){
+    long int pontuacao = 0;
+    int i = 0, j = 0;
+
+    while (s1[i] != '\0' && s2[j] != '\0') { // verifica se vai precisar colocar uma lacuna ou não
+        if (compara(&s1[i], &s2[j])) {
+            pontuacao += 2;
+            i++;
+            j++;
+        } else if (s2[j + 1] != '\0' && compara(&s1[i], &s2[j + 1])) {
+            pontuacao -= 2;   // lacuna em s1
+            j++;
+        } else if (s1[i + 1] != '\0' && compara(&s1[i + 1], &s2[j])) {
+            pontuacao -= 2;   // lacuna em s2
+            i++;
+        } else {
+            pontuacao -= 1;   // lacuna não ajuda
+            i++;
+            j++;
+        }
+    }
+
+     while (s1[i] != '\0') {// pontua com -2 as "lacunas" adicionadas na fita s1
+        pontuacao -= 2;
+        i++;
+    }
+
+    while (s2[j] != '\0') {// pontua com -2 as "lacunas" adicionadas na fita s2
+        pontuacao -= 2;
+        j++;
+    }
+    
 
     /* Esta retorno também é obrigatório e não deve ser retirado*/
     return pontuacao;
